@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090812">
+  <title>NitforNFT — колекційні Telegram-подарунки</title>
+  <meta name="description" content="Колекційні Telegram NFT-подарунки. Каталог NitforNFT. Ціни в гривнях.">
+  <style>
+    /* Theme tokens and layout variables */
+    :root {
+      --bg: #090812;
+      --panel: #141222;
+      --panel2: #1b1830;
+      --text: #f7f4ff;
+      --muted: #aaa4bd;
+      --purple: #9b6cff;
+      --gold: #f5cf83;
+      --line: rgba(255, 255, 255, .09);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 80% -10%, rgba(126, 76, 255, .2), transparent 38%),
+        radial-gradient(ellipse at 0% 40%, rgba(188, 132, 255, .08), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select {
+      font-family: inherit;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    /* Sticky navigation header */
+    header {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      background: rgba(9, 8, 18, .82);
+      backdrop-filter: blur(16px);
+      z-index: 10;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-weight: 900;
+      letter-spacing: -.7px;
+      font-size: 21px;
+    }
+
+    .brand span {
+      color: var(--gold);
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 25px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .navlinks a:hover {
+      color: #ffffff;
+    }
+
+    .pill {
+      border: 1px solid rgba(245, 207, 131, .35);
+      border-radius: 999px;
+      padding: 10px 15px;
+      color: var(--gold);
+      font-size: 13px;
+      white-space: nowrap;
+      transition: background .18s ease;
+    }
+
+    .pill:hover {
+      background: rgba(245, 207, 131, .09);
+    }
+
+    /* Hero showcase */
+    .hero {
+      padding: 88px 0 65px;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      align-items: center;
+      gap: 45px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+
+    h1 {
+      font-size: clamp(42px, 6vw, 72px);
+      line-height: .99;
+      letter-spacing: -3.5px;
+      margin: 18px 0;
+    }
+
+    .grad {
+      background: linear-gradient(100deg, #fff 10%, #d8c5ff 55%, #f5cf83);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 570px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 13px;
+      padding: 14px 20px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .primary {
+      background: linear-gradient(110deg, #a778ff, #7750d9);
+      color: #ffffff;
+      box-shadow: 0 10px 35px rgba(130, 85, 230, .25);
+    }
+
+    .primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .primary:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .secondary {
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid var(--line);
+      color: #ffffff;
+    }
+
+    .secondary:hover {
+      background: rgba(255, 255, 255, .1);
+    }
+
+    .art {
+      height: 330px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .orb {
+      width: 260px;
+      height: 260px;
+      border-radius: 40%;
+      transform: rotate(-12deg);
+      background: linear-gradient(145deg, #5a36a9, #21153f 60%, #100d1e);
+      box-shadow: inset 0 0 50px rgba(255, 255, 255, .1), 0 30px 100px rgba(128, 74, 255, .22);
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .17);
+    }
+
+    .gift {
+      font-size: 116px;
+      filter: drop-shadow(0 18px 20px rgba(0, 0, 0, .4));
+      transform: rotate(12deg);
+    }
+
+    .spark {
+      position: absolute;
+      color: var(--gold);
+      font-size: 28px;
+    }
+
+    .s1 {
+      top: 35px;
+      right: 35px;
+    }
+
+    .s2 {
+      bottom: 38px;
+      left: 24px;
+      font-size: 19px;
+    }
+
+    /* Sections, filters, and catalog grids */
+    .section {
+      padding: 45px 0 64px;
+    }
+
+    .section-compact-bottom {
+      padding-bottom: 24px;
+    }
+
+    .sectionhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    .section h2 {
+      font-size: 32px;
+      letter-spacing: -1.2px;
+      margin: 8px 0;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 22px 0;
+    }
+
+    .search {
+      flex: 1;
+      min-width: 210px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 15px;
+      color: #ffffff;
+      outline: none;
+    }
+
+    .search:focus,
+    .sort-select:focus,
+    .nick-input:focus {
+      border-color: var(--purple);
+    }
+
+    .filter {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: .18s;
+    }
+
+    .filter:hover {
+      color: #ffffff;
+      border-color: rgba(155, 108, 255, .35);
+    }
+
+    .filter.active {
+      border-color: var(--purple);
+      color: #ffffff;
+      background: rgba(155, 108, 255, .13);
+    }
+
+    .sort-select {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #ffffff;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .card {
+      background: linear-gradient(155deg, rgba(31, 27, 51, .95), rgba(17, 15, 29, .98));
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: .22s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(173, 135, 255, .4);
+    }
+
+    .productvisual {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      padding: 16px;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 50% 55%, rgba(155, 108, 255, .25), transparent 58%), linear-gradient(135deg, #21183c, #11101d);
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .productvisual img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      border-radius: 12px;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .42));
+    }
+
+    .img-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      border: 1px dashed rgba(255, 255, 255, .2);
+      background: rgba(9, 8, 18, .55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .img-fallback strong {
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(10, 8, 18, .72);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 11px;
+      color: #d7c5ff;
+      z-index: 2;
+      backdrop-filter: blur(8px);
+    }
+
+    .model-badge {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      background: rgba(27, 24, 48, .85);
+      border: 1px solid rgba(245, 207, 131, .35);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      z-index: 2;
+      backdrop-filter: blur(8px);
+    }
+
+    .cardbody {
+      padding: 17px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .cardtitle {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .desc {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 7px 0 17px;
+      min-height: 18px;
+      line-height: 1.45;
+      flex: 1;
+    }
+
+    .buyrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .price {
+      font-weight: 900;
+      color: var(--gold);
+      font-size: 18px;
+    }
+
+    .buy {
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      border: 1px dashed rgba(255, 255, 255, .18);
+      border-radius: 18px;
+      padding: 42px 20px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* How it works and footer */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .feature {
+      background: rgba(255, 255, 255, .035);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .feature b {
+      display: block;
+      margin: 10px 0 6px;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 27px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* Purchase modal */
+    .modalback {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .74);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      padding: 20px;
+      z-index: 30;
+    }
+
+    .modalback.show {
+      display: grid;
+    }
+
+    .modal {
+      width: min(460px, 100%);
+      background: #171428;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 25px 90px #000;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .modal h3 {
+      margin: 6px 0 0;
+      font-size: 22px;
+    }
+
+    .close {
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      width: 34px;
+      height: 34px;
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .close:hover {
+      color: #ffffff;
+    }
+
+    .modal-item-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      margin: 14px 0;
+    }
+
+    .modal-thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: 12px;
+      background: var(--panel2);
+      border: 1px solid var(--line);
+      padding: 6px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .modal-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .modal-item-title {
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .modal-item-meta {
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 3px;
+    }
+
+    .modal-item-price {
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 16px;
+      margin-top: 4px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .nick-input {
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .proof-box {
+      background: rgba(245, 207, 131, .08);
+      border: 1px solid rgba(245, 207, 131, .28);
+      border-radius: 13px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #f6e7c1;
+      margin-bottom: 14px;
+    }
+
+    .modal-error {
+      color: #fca5a5;
+      font-size: 12.5px;
+      margin: -4px 0 12px;
+      min-height: 16px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .modal-actions .btn {
+      width: 100%;
+    }
+
+    .copy-status {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--gold);
+      min-height: 18px;
+      margin-top: 6px;
+    }
+
+    .mono-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .mono-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .mono-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .requisites-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(9, 8, 18, .65);
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+
+    .requisites-value {
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 700;
+      word-break: break-word;
+      letter-spacing: .3px;
+    }
+
+    .requisites-note {
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 1.45;
+      margin-top: 7px;
+    }
+
+    .mini-copy-btn {
+      background: rgba(245, 207, 131, .14);
+      border: 1px solid rgba(245, 207, 131, .35);
+      border-radius: 8px;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .mini-copy-btn:hover {
+      background: rgba(245, 207, 131, .24);
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 60px 0 35px;
+        gap: 8px;
+      }
+
+      .art {
+        height: 240px;
+        grid-row: 1;
+      }
+
+      .orb {
+        width: 205px;
+        height: 205px;
+      }
+
+      .gift {
+        font-size: 90px;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .navlinks {
+        display: none;
+      }
+
+      .sectionhead {
+        align-items: start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .wrap {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 42px;
+      }
+
+      .pill {
+        font-size: 11px;
+        padding: 8px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">Nitfor<span>NFT</span></a>
+      <nav class="navlinks">
+        <a href="#top3">Топ-3</a>
+        <a href="#catalog">Весь каталог</a>
+        <a href="#about">Як купити</a>
+      </nav>
+      <a class="pill" href="#catalog">Колекція подарунків ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Showcase -->
+    <section class="wrap hero">
+      <div>
+        <div class="eyebrow">Telegram collectible gifts</div>
+        <h1><span class="grad">Подарунки,</span><br>які вирізняють.</h1>
+        <p>
+          Колекційні Telegram NFT-подарунки в одному місці. Обирайте позиції із закріпленого Топ-3 або переглядайте
+          весь каталог, дивіться ціну в гривнях (₴) та оформлюйте замовлення з ручною передачею і відеофіксацією угоди.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#top3">Дивитись Топ-3</a>
+          <a class="btn secondary" href="#catalog">Весь каталог</a>
+        </div>
+      </div>
+      <div class="art">
+        <div class="orb">
+          <div class="gift">🎁</div>
+        </div>
+        <span class="spark s1">✦</span>
+        <span class="spark s2">✧</span>
+      </div>
+    </section>
+
+    <!-- Pinned Top-3 Section -->
+    <section class="wrap section section-compact-bottom" id="top3">
+      <div class="sectionhead">
+        <div>
+          <div class="eyebrow">Закріплені позиції</div>
+          <h2>Топ-3</h2>
+          <div class="sub">Популярні колекційні подарунки • Ціни в гривнях (₴)</div>
+        </div>
+        <div class="sub" id="top3Count">3 позиції</div>
+      </div>
+      <div class="grid" id="top3Grid"></div>
+    </section>
+
+    <!-- Full Catalog Section -->
+    <section class="wrap section" id="catalog">
+      <div class="sectionhead">
+        <div>
+          <div class="eyebrow">Увесь асортимент</div>
+          <h2>Весь каталог</h2>
+          <div class="sub">Пошук за назвою або моделлю, фільтр наявності та сортування ціни в ₴</div>
+        </div>
+        <div class="sub" id="count"></div>
+      </div>
+
+      <div class="toolbar">
+        <input class="search" id="search" type="search" placeholder="Пошук подарунка або моделі..." aria-label="Пошук подарунка">
+        <button type="button" class="filter active" data-filter="all">Усі</button>
+        <button type="button" class="filter" data-filter="available">У наявності</button>
+        <select class="sort-select" id="sortSelect" aria-label="Сортування за ціною">
+          <option value="default">За замовчуванням</option>
+          <option value="price-asc">Ціна: від дешевших</option>
+          <option value="price-desc">Ціна: від дорожчих</option>
+        </select>
+      </div>
+
+      <div class="grid" id="products"></div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="wrap section" id="about">
+      <div class="eyebrow">Покупка без складнощів</div>
+      <h2>Як це працює</h2>
+      <div class="features">
+        <div class="feature">
+          <div>🪄</div>
+          <b>01. Оберіть подарунок</b>
+          <p>Знайдіть потрібний екземпляр у Топ-3 або в повному каталозі та перевірте ціну в гривнях (₴).</p>
+        </div>
+        <div class="feature">
+          <div>🎥</div>
+          <b>02. Вкажіть @username та узгодьте оплату</b>
+          <p>У вікні покупки введіть свій @username у Telegram, підтвердьте оплату й отримайте ручну передачу з відеозаписом угоди.</p>
+        </div>
+        <div class="feature">
+          <div>💎</div>
+          <b>03. Отримайте подарунок і відео-пруф</b>
+          <p>Подарунок передається вручну на вказаний @username разом із відео-підтвердженням передачі.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap foot">
+      <div>
+        <b class="brand">Nitfor<span>NFT</span></b>
+        <div style="margin-top:7px">Колекційні Telegram-подарунки • Ручна передача та відеофіксація угоди</div>
+      </div>
+      <div>© <span id="year"></span> NitforNFT. Усі права захищено.</div>
+    </div>
+  </footer>
+
+  <!-- Purchase Modal -->
+  <div class="modalback" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">NitforNFT • Замовлення</div>
+          <h3 id="modalTitle">Покупка подарунка</h3>
+        </div>
+        <button type="button" class="close" id="close" aria-label="Закрити">&times;</button>
+      </div>
+
+      <div class="modal-item-card">
+        <div class="modal-thumb" id="modalThumb"></div>
+        <div>
+          <div class="modal-item-title" id="modalItemName"></div>
+          <div class="modal-item-meta" id="modalItemModel"></div>
+          <div class="modal-item-price" id="modalItemPrice"></div>
+        </div>
+      </div>
+
+      <label class="field-label" for="recipientUsername">Ваш @username у Telegram *</label>
+      <input
+        class="nick-input"
+        id="recipientUsername"
+        type="text"
+        placeholder="@username"
+        autocomplete="off"
+      >
+      <div class="modal-error" id="modalError"></div>
+
+      <div class="mono-box">
+        <div class="mono-header-row">
+          <span class="field-label" style="margin-bottom:0">Оплата виключно на картку Монобанк (₴)</span>
+          <span class="mono-badge">Mono UAH</span>
+        </div>
+        <div class="requisites-row">
+          <div class="requisites-value" id="monoCardDisplay"></div>
+          <button type="button" class="mini-copy-btn" id="copyMonoCardBtn">Копіювати картку</button>
+        </div>
+        <div class="requisites-note">
+          Перекажіть суму в гривнях (₴) на вказану картку Монобанк, після чого вкажіть свій @username та надішліть заявку.
+        </div>
+      </div>
+
+      <div class="proof-box">
+        <strong>Умови передачі:</strong> подарунок надсилається <strong>вручну</strong> після оплати на картку Монобанк у
+        гривнях на вказаний вами <strong>@username</strong>. Кожна передача супроводжується <strong>відеозаписом угоди (відео-пруфом)</strong>.
+        Перед відправкою заявки уважно перевірте свій @username.
+      </div>
+
+      <div class="modal-actions">
+        <a class="btn primary" id="openTelegramBtn" href="https://t.me/NitforNFT?direct" target="_blank" rel="noopener noreferrer">
+          Перейти в Telegram для оформлення
+        </a>
+        <button type="button" class="btn secondary" id="copyOrderBtn">Скопіювати текст заявки</button>
+      </div>
+      <div class="copy-status" id="copyStatus"></div>
+    </div>
+  </div>
+
+  <script>
+    // Посилання на прямі повідомлення каналу для оформлення заявки
+    const CHANNEL_DIRECT_URL = "https://t.me/NitforNFT?direct";
+
+    // Єдина картка Монобанк для оплати в гривнях (замініть на свій номер картки, наприклад "4441 1144 0000 1234")
+    const MONO_CARD = "4441 •••• •••• ••••";
+
+    // Закріплений Топ-3
+    const topThreeProducts = [
+      {
+        id: "top-1",
+        name: "Candy Cane",
+        model: "Lovely Kiss",
+        price: 425,
+        image: "https://i.postimg.cc/bZ47dtFh/3.png",
+        description: "Модель: Lovely Kiss • Колекційний Telegram NFT-подарунок",
+        available: true
+      },
+      {
+        id: "top-2",
+        name: "Ginger Cookie",
+        model: "Red Scarf",
+        price: 399,
+        image: "https://i.postimg.cc/DSR9mXYh/Bez-imeni.png",
+        description: "Модель: Red Scarf • Колекційний Telegram NFT-подарунок",
+        available: true
+      },
+      {
+        id: "top-3",
+        name: "Xmas Stocking",
+        model: "Bloody",
+        price: 379,
+        image: "https://i.postimg.cc/PC0gNwFk/2.png",
+        description: "Модель: Bloody • Колекційний Telegram NFT-подарунок",
+        available: true
+      }
+    ];
+
+    // Чистий масив повного каталогу: додавайте нові позиції сюди
+    const catalogProducts = [
+      {
+        id: "cat-1",
+        name: "Candy Cane",
+        model: "Lovely Kiss",
+        price: 425,
+        image: "https://i.postimg.cc/bZ47dtFh/3.png",
+        description: "Модель: Lovely Kiss • Ручна передача з відеофіксацією угоди",
+        available: true
+      },
+      {
+        id: "cat-2",
+        name: "Ginger Cookie",
+        model: "Red Scarf",
+        price: 399,
+        image: "https://i.postimg.cc/DSR9mXYh/Bez-imeni.png",
+        description: "Модель: Red Scarf • Ручна передача з відеофіксацією угоди",
+        available: true
+      },
+      {
+        id: "cat-3",
+        name: "Xmas Stocking",
+        model: "Bloody",
+        price: 379,
+        image: "https://i.postimg.cc/PC0gNwFk/2.png",
+        description: "Модель: Bloody • Ручна передача з відеофіксацією угоди",
+        available: true
+      }
+    ];
+
+    const top3Grid = document.getElementById("top3Grid");
+    const catalogGrid = document.getElementById("products");
+    const searchInput = document.getElementById("search");
+    const sortSelect = document.getElementById("sortSelect");
+    const modal = document.getElementById("modal");
+    const recipientInput = document.getElementById("recipientUsername");
+    const modalError = document.getElementById("modalError");
+    const copyStatus = document.getElementById("copyStatus");
+    const openTelegramBtn = document.getElementById("openTelegramBtn");
+    const copyOrderBtn = document.getElementById("copyOrderBtn");
+    const monoCardDisplay = document.getElementById("monoCardDisplay");
+    const copyMonoCardBtn = document.getElementById("copyMonoCardBtn");
+
+    let activeFilter = "all";
+    let currentProduct = null;
+
+    function renderMonoCard() {
+      if (monoCardDisplay) {
+        monoCardDisplay.textContent = MONO_CARD;
+      }
+    }
+
+    function escapeHTML(str) {
+      return String(str ?? "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
+    function formatUAH(price) {
+      const num = Number(price);
+      return Number.isFinite(num) && num > 0 ? `${num.toLocaleString("uk-UA")} ₴` : "Ціна уточнюється";
+    }
+
+    function normalizeUsername(rawValue) {
+      const cleaned = String(rawValue ?? "").trim().replace(/\s+/g, "");
+      if (!cleaned) return "";
+      return cleaned.startsWith("@") ? cleaned : `@${cleaned}`;
+    }
+
+    function buildOrderMessage(product, rawNick) {
+      const nick = normalizeUsername(rawNick) || "не вказано";
+      return [
+        "Вітаю! Хочу замовити подарунок на NitforNFT:",
+        `• Подарунок: ${product.name}`,
+        `• Модель: ${product.model}`,
+        `• Сума до оплати: ${formatUAH(product.price)}`,
+        "• Оплата: Монобанк (UAH)",
+        `• Картка Монобанк: ${MONO_CARD}`,
+        `• Отримувач (@username): ${nick}`,
+        "• Умови: згоден(-на) на ручну передачу та відеозапис угоди (відео-пруф)."
+      ].join("\n");
+    }
+
+    function renderImageWithFallback(container, src, altText, fallbackTitle) {
+      container.innerHTML = "";
+      if (!src) {
+        const fb = document.createElement("div");
+        fb.className = "img-fallback";
+        fb.innerHTML = `<strong>${escapeHTML(fallbackTitle)}</strong><span>Зображення не задано</span>`;
+        container.appendChild(fb);
+        return;
+      }
+
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = altText;
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.style.width = "100%";
+      img.style.height = "100%";
+      img.style.objectFit = "contain";
+
+      img.addEventListener("error", () => {
+        container.innerHTML = "";
+        const fb = document.createElement("div");
+        fb.className = "img-fallback";
+        fb.innerHTML = `<strong>${escapeHTML(fallbackTitle)}</strong><span>Фото тимчасово не завантажилось</span>`;
+        container.appendChild(fb);
+      }, { once: true });
+
+      container.appendChild(img);
+    }
+
+    function createProductCard(product, isTop3) {
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const visual = document.createElement("div");
+      visual.className = "productvisual";
+
+      const statusTag = document.createElement("span");
+      statusTag.className = "tag";
+      statusTag.textContent = isTop3 ? "Топ-3 • У наявності" : "У наявності";
+      visual.appendChild(statusTag);
+
+      const modelBadge = document.createElement("span");
+      modelBadge.className = "model-badge";
+      modelBadge.textContent = product.model || "NFT";
+      visual.appendChild(modelBadge);
+
+      const imgHolder = document.createElement("div");
+      imgHolder.style.width = "100%";
+      imgHolder.style.height = "100%";
+      imgHolder.style.display = "grid";
+      imgHolder.style.placeItems = "center";
+      renderImageWithFallback(imgHolder, product.image, `${product.name} — ${product.model}`, product.name);
+      visual.appendChild(imgHolder);
+
+      const body = document.createElement("div");
+      body.className = "cardbody";
+
+      const title = document.createElement("div");
+      title.className = "cardtitle";
+      title.textContent = product.name;
+
+      const desc = document.createElement("div");
+      desc.className = "desc";
+      desc.textContent = product.description || "";
+
+      const buyRow = document.createElement("div");
+      buyRow.className = "buyrow";
+
+      const priceEl = document.createElement("div");
+      priceEl.className = "price";
+      priceEl.textContent = formatUAH(product.price);
+
+      const buyBtn = document.createElement("button");
+      buyBtn.type = "button";
+      buyBtn.className = "btn primary buy";
+      buyBtn.textContent = "Купити";
+      buyBtn.disabled = !product.available;
+      buyBtn.addEventListener("click", () => openModal(product));
+
+      buyRow.appendChild(priceEl);
+      buyRow.appendChild(buyBtn);
+
+      body.appendChild(title);
+      body.appendChild(desc);
+      body.appendChild(buyRow);
+
+      card.appendChild(visual);
+      card.appendChild(body);
+      return card;
+    }
+
+    function renderTop3() {
+      if (!top3Grid) return;
+      top3Grid.innerHTML = "";
+      topThreeProducts.forEach((item) => {
+        top3Grid.appendChild(createProductCard(item, true));
+      });
+    }
+
+    function getFilteredSortedCatalog() {
+      const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+
+      const filtered = catalogProducts.filter((p) => {
+        const matchesStatus = activeFilter === "all" || (activeFilter === "available" && Boolean(p.available));
+        const matchesSearch =
+          !q ||
+          String(p.name || "").toLowerCase().includes(q) ||
+          String(p.model || "").toLowerCase().includes(q) ||
+          String(p.description || "").toLowerCase().includes(q);
+
+        return matchesStatus && matchesSearch;
+      });
+
+      const sortMode = sortSelect ? sortSelect.value : "default";
+      if (sortMode === "price-asc") {
+        return [...filtered].sort((a, b) => Number(a.price) - Number(b.price));
+      }
+      if (sortMode === "price-desc") {
+        return [...filtered].sort((a, b) => Number(b.price) - Number(a.price));
+      }
+      return filtered;
+    }
+
+    function renderCatalog() {
+      if (!catalogGrid) return;
+      const items = getFilteredSortedCatalog();
+      const countEl = document.getElementById("count");
+      if (countEl) {
+        countEl.textContent = `${items.length} позицій`;
+      }
+
+      catalogGrid.innerHTML = "";
+      if (!items.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.innerHTML = "Поки що нічого не знайдено.<br>Спробуйте змінити запит, фільтр або сортування.";
+        catalogGrid.appendChild(empty);
+        return;
+      }
+
+      items.forEach((item) => {
+        catalogGrid.appendChild(createProductCard(item, false));
+      });
+    }
+
+    function refreshOrderActions() {
+      if (!currentProduct) return;
+      if (openTelegramBtn) {
+        openTelegramBtn.href = CHANNEL_DIRECT_URL;
+      }
+    }
+
+    function openModal(product) {
+      currentProduct = product;
+      document.getElementById("modalTitle").textContent = "Оформлення подарунка";
+      document.getElementById("modalItemName").textContent = product.name;
+      document.getElementById("modalItemModel").textContent = `Модель: ${product.model}`;
+      document.getElementById("modalItemPrice").textContent = formatUAH(product.price);
+
+      const thumb = document.getElementById("modalThumb");
+      if (thumb) {
+        renderImageWithFallback(thumb, product.image, product.name, product.name);
+      }
+
+      if (recipientInput) {
+        recipientInput.value = "";
+      }
+      if (modalError) {
+        modalError.textContent = "";
+      }
+      if (copyStatus) {
+        copyStatus.textContent = "";
+      }
+
+      renderMonoCard();
+      refreshOrderActions();
+      modal.classList.add("show");
+      if (recipientInput) {
+        recipientInput.focus();
+      }
+    }
+
+    function closeModal() {
+      modal.classList.remove("show");
+      currentProduct = null;
+    }
+
+    function validateUsernameBeforeAction(e) {
+      const nick = normalizeUsername(recipientInput ? recipientInput.value : "");
+      if (!nick || nick === "@") {
+        if (e) e.preventDefault();
+        if (modalError) {
+          modalError.textContent = "Вкажіть ваш @username у Telegram для отримання подарунка.";
+        }
+        if (recipientInput) {
+          recipientInput.focus();
+        }
+        return null;
+      }
+      if (modalError) {
+        modalError.textContent = "";
+      }
+      return nick;
+    }
+
+    function copyTextFallback(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      let copied = false;
+      try {
+        copied = document.execCommand("copy");
+      } catch (err) {
+        copied = false;
+      }
+      document.body.removeChild(textarea);
+      return copied;
+    }
+
+    document.getElementById("close").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("show")) {
+        closeModal();
+      }
+    });
+
+    if (recipientInput) {
+      recipientInput.addEventListener("input", () => {
+        if (modalError) modalError.textContent = "";
+        if (copyStatus) copyStatus.textContent = "";
+        refreshOrderActions();
+      });
+    }
+
+    if (openTelegramBtn) {
+      openTelegramBtn.addEventListener("click", (e) => {
+        if (!currentProduct) return;
+        const nick = validateUsernameBeforeAction(e);
+        if (!nick) return;
+        const msg = buildOrderMessage(currentProduct, nick);
+        copyTextFallback(msg);
+        refreshOrderActions();
+      });
+    }
+
+    if (copyOrderBtn) {
+      copyOrderBtn.addEventListener("click", () => {
+        if (!currentProduct) return;
+        const nick = validateUsernameBeforeAction(null);
+        if (!nick) return;
+        const msg = buildOrderMessage(currentProduct, nick);
+        const ok = copyTextFallback(msg);
+        if (copyStatus) {
+          copyStatus.textContent = ok
+            ? "Повну заявку з карткою Монобанк та @username скопійовано."
+            : "Не вдалося скопіювати автоматично — виділіть текст вручну.";
+        }
+      });
+    }
+
+    if (copyMonoCardBtn) {
+      copyMonoCardBtn.addEventListener("click", () => {
+        const ok = copyTextFallback(MONO_CARD);
+        if (copyStatus) {
+          copyStatus.textContent = ok
+            ? "Номер картки Монобанк скопійовано."
+            : "Не вдалося скопіювати номер картки.";
+        }
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener("input", renderCatalog);
+    }
+
+    if (sortSelect) {
+      sortSelect.addEventListener("change", renderCatalog);
+    }
+
+    document.querySelectorAll(".filter").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.filter || "all";
+        document.querySelectorAll(".filter").forEach((x) => x.classList.toggle("active", x === btn));
+        renderCatalog();
+      });
+    });
+
+    document.getElementById("year").textContent = String(new Date().getFullYear());
+    renderMonoCard();
+    renderTop3();
+    renderCatalog();
+  </script>
+</body>
+</html>
